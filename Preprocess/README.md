@@ -60,6 +60,11 @@ The `--split` flag applies to CT-RATE pipelines only.
 Single forward pass through the image encoder, packing per-organ visual embeddings,
 multi-scale patch tokens, position embeddings, and feature maps into one `.pt` file per scan.
 
+For the CT-CLIP backbone, this step also saves native-resolution (`full_fmap.npy`,
+`spatial_fmap.npy`, 512×24×24×24) and pre-pooled (`full_fmap_12.npy`,
+`spatial_fmap_12.npy`, 512×12×12×12) feature maps per scan under the fmap output
+directory. The pooled versions are required by the `spatial_transformer` model variant.
+
 ```bash
 python extract_organ_embeddings.py --rank 0 --world_size 1 --gpu 0 [--split train|valid]
 ```

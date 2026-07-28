@@ -424,17 +424,15 @@ def main():
         cfg = yaml.safe_load(f)
     model_type = cfg['model_type']
 
-    # ── derive eval data paths from config ────────────────────────────────────
+    # ── derive eval data paths ──────────────────────────────────────────────────
+    # Always read from the CT-RATE validation split under CT_RATE_ROOT (set at the
+    # top of this file), independent of whatever packed_dir/fmap_dir the training
+    # config points at — evaluation must never fall back to the training split.
     if model_type == 'spatial_transformer':
-        fmap_dir      = Path(cfg['fmap_dir']).as_posix().replace(
-            'train_fixed_ctclip_fmaps', 'valid_fixed_ctclip_fmaps')
-        fmap_dir      = Path(fmap_dir)
+        fmap_dir      = CT_RATE_ROOT / 'valid_fixed_ctclip_fmaps'
         fmap_filename = cfg.get('fmap_filename', 'full_fmap_12.npy')
     else:
-        packed_dir = Path(cfg['packed_dir']).as_posix().replace(
-            'train_fixed_ctclip_packed_downsampled',
-            'valid_fixed_ctclip_packed_downsampled')
-        packed_dir = Path(packed_dir)
+        packed_dir = CT_RATE_ROOT / 'valid_fixed_ctclip_packed_downsampled'
 
     # ── load model ────────────────────────────────────────────────────────────
     model  = build_model(cfg, torch.device(device))

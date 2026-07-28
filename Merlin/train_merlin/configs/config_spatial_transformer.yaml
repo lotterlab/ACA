@@ -1,6 +1,6 @@
 model_type: spatial_transformer
 
-fmap_dir:         /path/to/merlin/dataset/merlin_embeddings_native_res
+fmap_dir:         /path/to/merlin/dataset/merlin_fmaps
 report_text_dir:  /path/to/merlin/dataset/merlin_report_text_embeddings
 splits_dir:       ./splits
 output_dir:       ./runs/spatial_transformer

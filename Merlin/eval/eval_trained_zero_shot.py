@@ -674,7 +674,7 @@ def encode_scan_fvlm(scan_dir: Path, model, device: str) -> torch.Tensor | None:
 def encode_scan_spatial(scan_dir: Path, model, device: str) -> torch.Tensor | None:
     """SpatialTransformerModel: mean-pool feature map depth, run transformer, return CLS."""
     fmap_filename = getattr(model, '_fmap_filename', 'layer4_fmap.npy')
-    fmap_path = Path(DATA_ROOT) / 'merlin_embeddings_native_res' / scan_dir.stem / fmap_filename
+    fmap_path = Path(DATA_ROOT) / 'merlin_fmaps' / scan_dir.stem / fmap_filename
     if not fmap_path.exists():
         return None
     fmap = np.load(fmap_path)                         # (C, D, H, W)

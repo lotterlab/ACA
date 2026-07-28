@@ -150,6 +150,11 @@ def extract_and_pack(clip, ct_tensor, seg_tensor, text_path, stem, fmap_out,
     spatial_pooled = pool_tokens(spatial_native)[0]   # (12, 12, 12, 512)
     full_pooled    = pool_tokens(full_native)[0]       # (12, 12, 12, 512)
 
+    np.save(scan_fmap_dir / 'spatial_fmap_12.npy',
+            spatial_pooled.permute(3,0,1,2).cpu().float().numpy())  # (512, 12, 12, 12)
+    np.save(scan_fmap_dir / 'full_fmap_12.npy',
+            full_pooled.permute(3,0,1,2).cpu().float().numpy())     # (512, 12, 12, 12)
+
     seg_grouped = lut[seg_gpu.clamp(0, max_label).long()]
     valid_ids   = torch.unique(seg_grouped[seg_grouped > 0])
     if not valid_ids.numel():
