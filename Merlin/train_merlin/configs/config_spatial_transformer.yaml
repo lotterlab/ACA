@@ -1,0 +1,31 @@
+model_type: spatial_transformer
+
+fmap_dir:         /path/to/merlin/dataset/merlin_embeddings_native_res
+report_text_dir:  /path/to/merlin/dataset/merlin_report_text_embeddings
+splits_dir:       ./splits
+output_dir:       ./runs/spatial_transformer
+
+seed:           100
+batch_size:      64
+num_workers:      8
+epochs:          50
+save_every:      10
+patience:         5
+
+lr:           1.0e-4
+weight_decay: 0.05
+warmup_frac:  0.05
+grad_clip:    1.0
+
+# Model
+use_mean_pool:    true
+num_tokens:       49
+token_in_dim:    2048
+text_dim:         512
+hidden_dim:      1024
+num_layers:         2
+num_heads:          4
+dropout:          0.1
+proj_hidden_dim:  512
+proj_out_dim:     256
+temp_init:       0.07

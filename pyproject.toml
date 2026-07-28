@@ -1,0 +1,41 @@
+[project]
+name = "aca"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "ACA: Anatomy Contextualized Adaption of CT Foundation Models"
+
+dependencies = [
+    "numpy>=1.26.4",           # tested with 1.26.4
+    "torch>=2.3.0",            # tested with 2.11.0+cu128
+    "monai>=1.3.0",            # tested with 1.3.0
+    "huggingface_hub",         # tested with 0.30.1
+    "transformers>=4.43,<5.0", # tested with 4.38.2
+    "torchvision>=0.18.0",     # tested with 0.26.0+cu128
+    "nibabel",                 # tested with 5.3.2
+    "nltk",                    # tested with 3.9.1
+    "pandas",                  # tested with 2.3.2
+    "rich",                    # tested with 14.1.0
+    "einops",                  # tested with 0.8.1
+    "peft",                    # tested with 0.10.0
+    "matplotlib",              # tested with 3.10.6
+    "sentencepiece",           # tested with 0.2.1
+    "protobuf",                # tested with 6.32.1
+    "accelerate",              # tested with 1.10.1
+    "scikit-learn>=1.6.1",
+    "totalsegmentator>=2.13.0",
+    "openpyxl>=3.1.5",
+    "torch-geometric>=2.6.1",
+    "beartype>=0.22.2",
+    "vector-quantize-pytorch>=1.29.1",
+    "ema-pytorch>=0.7.9",
+    "opencv-python>=4.11.0.86",
+    "h5py>=3.14.0",
+    "xlsxwriter>=3.2.9",
+    "omegaconf>=2.3.1",
+    "iopath>=0.1.9",
+    "decord>=0.6.0",
+    "webdataset>=0.2.100",
+]
+
+[[tool.uv.index]]
+url = "https://download.pytorch.org/whl/cu128"

@@ -1,0 +1,32 @@
+model_type: spatial_transformer
+
+fmap_dir:        /path/to/ctrate/dataset/train_fixed_ctclip_fmaps
+report_text_dir: /path/to/ctrate/dataset/train_fixed_ctclip_report_text_embeddings
+splits_dir:      ./splits/CT_RATE
+output_dir:      ./runs/CT_RATE/spatial_transformer
+
+seed:         100
+batch_size:   64
+num_workers:  8
+epochs:       50
+save_every:   10
+patience:     5
+
+lr:           1.0e-4
+weight_decay: 0.05
+warmup_frac:  0.05
+grad_clip:    1.0
+
+fmap_filename:  full_fmap_12.npy
+pool_to:        ~
+use_mean_pool:  true
+num_tokens:     144
+token_in_dim:   512
+text_dim:       512
+hidden_dim:     1024
+num_layers:     2
+num_heads:      4
+dropout:        0.1
+proj_hidden_dim: 512
+proj_out_dim:    256
+temp_init:       0.07

@@ -1,0 +1,32 @@
+model_type:   aca_wo_anatomy
+dataset_type: cls
+
+packed_dir:      /path/to/ctrate/dataset/train_fixed_ctclip_packed_downsampled
+report_text_dir: /path/to/ctrate/dataset/train_fixed_ctclip_report_text_embeddings
+splits_dir:      ./splits/CT_RATE
+output_dir:      ./runs/CT_RATE/aca_wo_anatomy
+
+seed:         100
+batch_size:   64
+num_workers:  8
+epochs:       50
+save_every:   10
+patience:     5
+
+lr:           1.0e-4
+weight_decay: 0.05
+warmup_frac:  0.05
+grad_clip:    1.0
+
+vis_in_dim:       512
+text_dim:         512
+proj_hidden_dim:  512
+proj_out_dim:     256
+temp_init:        0.07
+
+inter_hidden_dim:         1024
+inter_out_dim:            1024
+inter_num_layers:         2
+inter_num_heads:          4
+inter_dropout:            0.1
+inter_use_slot_embed:     true

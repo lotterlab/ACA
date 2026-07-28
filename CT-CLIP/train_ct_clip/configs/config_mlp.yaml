@@ -1,0 +1,23 @@
+model_type: mlp
+
+packed_dir: /path/to/ctrate/dataset/train_fixed_ctclip_packed_downsampled
+splits_dir: ./splits/CT_RATE
+output_dir: ./runs/CT_RATE/mlp
+
+seed:         100
+batch_size:   64
+num_workers:  8
+epochs:       50
+save_every:   10
+patience:     5
+
+lr:           1.0e-4
+weight_decay: 0.05
+warmup_frac:  0.05
+grad_clip:    1.0
+
+vis_in_dim:       512
+text_dim:         512
+proj_hidden_dim:  512
+proj_out_dim:     256
+temp_init:        0.07
