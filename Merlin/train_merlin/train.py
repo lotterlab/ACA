@@ -3,9 +3,11 @@ import contextlib
 import csv
 import math
 import os
+import random
 import sys
 from pathlib import Path
 
+import numpy as np
 import torch
 import torch.nn as nn
 import yaml
@@ -175,6 +177,12 @@ def main():
 
     with open(args.config) as f:
         cfg = yaml.safe_load(f)
+
+    seed = cfg.get('seed', 100)
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
 
     device = torch.device(f'cuda:{args.gpu}' if torch.cuda.is_available() else 'cpu')
     print(f'Device: {device}')
